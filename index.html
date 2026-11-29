@@ -1,0 +1,129 @@
+<!-- Built by @frenkiofficial — https://github.com/frenkiofficial -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Caption &amp; Hashtag Generator — Captions that get noticed</title>
+  <meta name="description" content="Generate scroll-stopping captions and smart hashtag sets for Instagram, TikTok, Facebook and LinkedIn — in seconds, right in your browser.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <div>
+        <h1>AI Caption &amp; Hashtag Generator</h1>
+        <p class="tagline">Scroll-stopping captions and smart hashtag sets for every platform — written in seconds, ready to copy and post.</p>
+      </div>
+      <span class="badge">100% client-side · No sign-up · No data leaves your browser</span>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="card form-card" aria-label="Post details">
+      <h2>Your post</h2>
+
+      <label class="field">
+        <span class="field-label">Topic / product</span>
+        <input type="text" id="cgTopic" placeholder="e.g. Handmade soy candles with autumn scents" autocomplete="off">
+        <span class="error" id="cgTopicError"></span>
+      </label>
+
+      <fieldset class="field">
+        <legend class="field-label">Platform</legend>
+        <div class="pill-row">
+          <button type="button" class="platform-pill" data-platform="instagram">Instagram</button>
+          <button type="button" class="platform-pill" data-platform="tiktok">TikTok</button>
+          <button type="button" class="platform-pill" data-platform="facebook">Facebook</button>
+          <button type="button" class="platform-pill" data-platform="linkedin">LinkedIn</button>
+        </div>
+        <span class="hint" id="cgPlatformHint"></span>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="field-label">Tone</legend>
+        <div class="pill-row">
+          <button type="button" class="tone-pill" data-tone="playful">Playful</button>
+          <button type="button" class="tone-pill" data-tone="professional">Professional</button>
+          <button type="button" class="tone-pill" data-tone="inspirational">Inspirational</button>
+          <button type="button" class="tone-pill" data-tone="bold">Bold</button>
+        </div>
+      </fieldset>
+
+      <label class="field">
+        <span class="field-label">Audience <span class="field-note">— who is this for?</span></span>
+        <input type="text" id="cgAudience" placeholder="e.g. women 25–45 who love cozy home decor" autocomplete="off">
+      </label>
+
+      <div class="actions">
+        <button type="button" class="btn primary" id="cgGenerate">Generate captions</button>
+        <button type="button" class="btn" id="cgSurprise">🎲 Surprise me</button>
+        <button type="button" class="btn ghost" id="cgClear">Clear</button>
+      </div>
+      <p class="hint">Stuck for ideas? “Surprise me” loads a random example post from a real small business — then just press Generate.</p>
+    </section>
+
+    <section class="output-col" aria-label="Generated captions and hashtags">
+      <div class="card">
+        <div class="output-head">
+          <h2>Caption options</h2>
+          <span class="hint">Pick your favourite, copy it, post it.</span>
+        </div>
+        <div id="cgCaptions" class="caption-list"></div>
+      </div>
+
+      <div class="card hashtag-card">
+        <div class="output-head">
+          <h2>Hashtag sets</h2>
+          <span class="hint" id="cgTagCount">0 tags selected</span>
+        </div>
+        <p class="hint">Tap any tag to include it or leave it out — the estimated reach updates live.</p>
+
+        <h3 class="tag-group-title">Niche</h3>
+        <p class="hint">Smaller, focused tags — your best shot at being seen by the right people.</p>
+        <div id="cgTagsNiche" class="tag-row"></div>
+
+        <h3 class="tag-group-title">Popular</h3>
+        <p class="hint">Big tags with huge reach — lots of competition, but worth a few spots.</p>
+        <div id="cgTagsPopular" class="tag-row"></div>
+
+        <h3 class="tag-group-title">Branded</h3>
+        <p class="hint">Tags built from your topic — they help people find everything you post.</p>
+        <div id="cgTagsBranded" class="tag-row"></div>
+
+        <div class="hashtag-foot">
+          <span class="reach" id="cgReachTotal">Est. reach: 0</span>
+          <button type="button" class="btn small" id="cgCopyTags">Copy selected hashtags</button>
+        </div>
+        <p class="empty-note" id="cgHashtagEmpty">No hashtags yet — generate captions first and your tag sets will appear here.</p>
+      </div>
+
+      <div class="card timing-card">
+        <div class="output-head">
+          <h2>When to post</h2>
+        </div>
+        <p class="best-time" id="cgBestTime"></p>
+        <p class="tip"><strong>Tip:</strong> <span id="cgTip"></span></p>
+      </div>
+    </section>
+  </main>
+
+  <section class="wrap">
+    <div class="card favorites-card">
+      <div class="output-head">
+        <h2>Favorite captions</h2>
+        <button type="button" class="btn small ghost" id="cgClearFavs">Clear favorites</button>
+      </div>
+      <p class="hint" id="cgFavEmpty">Nothing saved yet — tap “Save to favorites” on any caption you like. Saved captions stay in this browser.</p>
+      <div id="cgFavorites" class="fav-list"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Built by <a href="https://github.com/frenkiofficial" target="_blank" rel="noopener">@frenkiofficial</a></p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
